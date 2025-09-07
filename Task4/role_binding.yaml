@@ -1,0 +1,25 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: andrey-developer-viewer
+subjects:
+  - kind: User
+    name: andrey-developer
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: ns-admin-tenant-core-app
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ivan-analyst-viewer
+subjects:
+  - kind: User
+    name: ivan-analyst
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: ns-viewer-tenant-core-app
+  apiGroup: rbac.authorization.k8s.io
